@@ -98,6 +98,42 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @autoHideOnBlurTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-hide when unfocused'**
+  String get autoHideOnBlurTitle;
+
+  /// No description provided for @autoHideOnBlurHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide using boss mode after the window loses focus. Refocusing cancels the countdown.'**
+  String get autoHideOnBlurHint;
+
+  /// No description provided for @autoHideOnBlurDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait before hiding'**
+  String get autoHideOnBlurDelay;
+
+  /// No description provided for @fontColorHexLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hex color'**
+  String get fontColorHexLabel;
+
+  /// No description provided for @fontColorHexHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter six hexadecimal digits, e.g. #FF6600, then press Enter.'**
+  String get fontColorHexHint;
+
+  /// No description provided for @fontColorHexError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid six-digit hex color.'**
+  String get fontColorHexError;
+
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:

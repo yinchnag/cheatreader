@@ -1,4 +1,10 @@
 {
+  "autoHideOnBlurTitle": "Auto-hide when unfocused",
+  "autoHideOnBlurHint": "Hide using boss mode after the window loses focus. Refocusing cancels the countdown.",
+  "autoHideOnBlurDelay": "Wait before hiding",
+  "fontColorHexLabel": "Hex color",
+  "fontColorHexHint": "Enter six hexadecimal digits, e.g. #FF6600, then press Enter.",
+  "fontColorHexError": "Enter a valid six-digit hex color.",
   "@@locale": "en",
   "appTitle": "CheatReader",
   "demoTitle": "Demo Text",

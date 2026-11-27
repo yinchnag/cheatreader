@@ -9,6 +9,26 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get autoHideOnBlurTitle => 'Auto-hide when unfocused';
+
+  @override
+  String get autoHideOnBlurHint =>
+      'Hide using boss mode after the window loses focus. Refocusing cancels the countdown.';
+
+  @override
+  String get autoHideOnBlurDelay => 'Wait before hiding';
+
+  @override
+  String get fontColorHexLabel => 'Hex color';
+
+  @override
+  String get fontColorHexHint =>
+      'Enter six hexadecimal digits, e.g. #FF6600, then press Enter.';
+
+  @override
+  String get fontColorHexError => 'Enter a valid six-digit hex color.';
+
+  @override
   String get appTitle => 'CheatReader';
 
   @override

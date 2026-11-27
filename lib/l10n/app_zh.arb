@@ -1,4 +1,10 @@
 {
+  "autoHideOnBlurTitle": "失去焦点后自动隐藏",
+  "autoHideOnBlurHint": "窗口持续未聚焦时进入老板模式；重新聚焦会取消倒计时。",
+  "autoHideOnBlurDelay": "隐藏等待时间",
+  "fontColorHexLabel": "颜色码",
+  "fontColorHexHint": "输入六位十六进制颜色码，例如 #FF6600，按回车应用。",
+  "fontColorHexError": "请输入有效的六位十六进制颜色码。",
   "@@locale": "zh",
   "appTitle": "CheatReader",
   "demoTitle": "演示文本",

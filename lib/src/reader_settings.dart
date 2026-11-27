@@ -52,6 +52,8 @@ extension ReaderAppDisguisePresetDetails on ReaderAppDisguisePreset {
 
 class ReaderSettings {
   const ReaderSettings({
+    this.autoHideOnBlurEnabled = false,
+    this.autoHideOnBlurSeconds = 60,
     required this.oneLineMode,
     required this.modeToggleTrigger,
     required this.languageMode,
@@ -132,6 +134,8 @@ class ReaderSettings {
     pageOverlapLineCount: defaultPageOverlapLineCount,
   );
 
+  final bool autoHideOnBlurEnabled;
+  final int autoHideOnBlurSeconds;
   final bool oneLineMode;
   final ReaderModeToggleTrigger modeToggleTrigger;
   final ReaderLanguageMode languageMode;
@@ -164,6 +168,8 @@ class ReaderSettings {
   static const Object _unset = Object();
 
   ReaderSettings copyWith({
+    bool? autoHideOnBlurEnabled,
+    int? autoHideOnBlurSeconds,
     bool? oneLineMode,
     ReaderModeToggleTrigger? modeToggleTrigger,
     ReaderLanguageMode? languageMode,
@@ -194,6 +200,10 @@ class ReaderSettings {
     int? pageOverlapLineCount,
   }) {
     return ReaderSettings(
+      autoHideOnBlurEnabled:
+          autoHideOnBlurEnabled ?? this.autoHideOnBlurEnabled,
+      autoHideOnBlurSeconds:
+          autoHideOnBlurSeconds ?? this.autoHideOnBlurSeconds,
       oneLineMode: oneLineMode ?? this.oneLineMode,
       modeToggleTrigger: modeToggleTrigger ?? this.modeToggleTrigger,
       languageMode: languageMode ?? this.languageMode,

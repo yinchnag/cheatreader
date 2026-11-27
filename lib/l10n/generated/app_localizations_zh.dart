@@ -9,6 +9,24 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get autoHideOnBlurTitle => '失去焦点后自动隐藏';
+
+  @override
+  String get autoHideOnBlurHint => '窗口持续未聚焦时进入老板模式；重新聚焦会取消倒计时。';
+
+  @override
+  String get autoHideOnBlurDelay => '隐藏等待时间';
+
+  @override
+  String get fontColorHexLabel => '颜色码';
+
+  @override
+  String get fontColorHexHint => '输入六位十六进制颜色码，例如 #FF6600，按回车应用。';
+
+  @override
+  String get fontColorHexError => '请输入有效的六位十六进制颜色码。';
+
+  @override
   String get appTitle => 'CheatReader';
 
   @override

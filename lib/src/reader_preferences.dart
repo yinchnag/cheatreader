@@ -98,6 +98,13 @@ class SharedPreferencesReaderPreferencesStore extends ReaderPreferencesStore {
   Future<ReaderPreferencesSnapshot> loadSnapshot() async {
     return ReaderPreferencesSnapshot(
       settings: ReaderSettings(
+        autoHideOnBlurEnabled:
+            _preferences.getBool('reader.autoHideOnBlurEnabled') ?? false,
+        autoHideOnBlurSeconds:
+            (_preferences.getInt('reader.autoHideOnBlurSeconds') ?? 60).clamp(
+              10,
+              600,
+            ),
         textSelectionEnabled:
             _preferences.getBool(_textSelectionEnabledKey) ?? false,
         oneLineMode:
@@ -212,6 +219,14 @@ class SharedPreferencesReaderPreferencesStore extends ReaderPreferencesStore {
 
   @override
   Future<void> saveSettings(ReaderSettings settings) async {
+    await _preferences.setBool(
+      'reader.autoHideOnBlurEnabled',
+      settings.autoHideOnBlurEnabled,
+    );
+    await _preferences.setInt(
+      'reader.autoHideOnBlurSeconds',
+      settings.autoHideOnBlurSeconds,
+    );
     await _preferences.setBool(_oneLineModeKey, settings.oneLineMode);
     await _preferences.setString(
       _modeToggleTriggerKey,

@@ -448,6 +448,16 @@ class ReaderController extends ChangeNotifier {
     return null;
   }
 
+  void setAutoHideOnBlurEnabled(bool value) {
+    _updateSettings(_settings.copyWith(autoHideOnBlurEnabled: value));
+  }
+
+  void setAutoHideOnBlurSeconds(double value) {
+    _updateSettings(
+      _settings.copyWith(autoHideOnBlurSeconds: value.round().clamp(10, 600)),
+    );
+  }
+
   Future<void> toggleBossKey() async {
     if (!_windowController.supportsBossKey) {
       return;
@@ -577,7 +587,9 @@ class ReaderController extends ChangeNotifier {
   }
 
   void _updateSettings(ReaderSettings value) {
-    if (_settings.oneLineMode == value.oneLineMode &&
+    if (_settings.autoHideOnBlurEnabled == value.autoHideOnBlurEnabled &&
+        _settings.autoHideOnBlurSeconds == value.autoHideOnBlurSeconds &&
+        _settings.oneLineMode == value.oneLineMode &&
         _settings.modeToggleTrigger == value.modeToggleTrigger &&
         _settings.languageMode == value.languageMode &&
         _settings.appDisguisePreset == value.appDisguisePreset &&

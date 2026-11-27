@@ -221,6 +221,8 @@ class _ReaderSurfaceState extends State<ReaderSurface>
   ReaderShortcutKey? _registeredSystemBossKey;
   Future<void>? _bossKeyRegistrationTask;
   Timer? _bossKeyTriggerDebounceTimer;
+  Timer? _autoHideTimer;
+  DateTime? _unfocusedSince;
   Future<void> _pointerScrollTask = Future<void>.value();
   final _textWrapper = ReaderTextWrapper();
   bool _disposed = false;
@@ -255,6 +257,7 @@ class _ReaderSurfaceState extends State<ReaderSurface>
   }
 
   void _handleControllerChanged() {
+    _scheduleAutoHide();
     _requestSystemBossKeyRegistration();
   }
 
@@ -731,7 +734,42 @@ class _ReaderSurfaceState extends State<ReaderSurface>
   List<String> _cachedOneLineSegments = const <String>[];
 
   @override
-  void onWindowFocus() => _recoverForegroundFromActivation();
+  void onWindowFocus() {
+    _unfocusedSince = null;
+    _autoHideTimer?.cancel();
+    _recoverForegroundFromActivation();
+  }
+
+  @override
+  void onWindowBlur() {
+    _unfocusedSince = DateTime.now();
+    _scheduleAutoHide();
+  }
+
+  void _scheduleAutoHide() {
+    _autoHideTimer?.cancel();
+    final settings = widget.controller.settings;
+    if (_unfocusedSince == null ||
+        !settings.autoHideOnBlurEnabled ||
+        !widget.windowController.supportsBossKey ||
+        widget.controller.isBossKeyHidden) {
+      return;
+    }
+    final remaining =
+        Duration(seconds: settings.autoHideOnBlurSeconds) -
+        DateTime.now().difference(_unfocusedSince!);
+    _autoHideTimer = Timer(
+      remaining.isNegative ? Duration.zero : remaining,
+      () {
+        if (mounted &&
+            _unfocusedSince != null &&
+            widget.controller.settings.autoHideOnBlurEnabled &&
+            !widget.controller.isBossKeyHidden) {
+          unawaited(_handleBossKeyShortcut());
+        }
+      },
+    );
+  }
 
   @override
   void onWindowRestore() => _recoverForegroundFromActivation();
@@ -829,6 +867,7 @@ class _ReaderSurfaceState extends State<ReaderSurface>
     _messageOverlayEntry?.remove();
     _locatorHighlightTimer?.cancel();
     _autoPageTimer?.cancel();
+    _autoHideTimer?.cancel();
     _bossKeyTriggerDebounceTimer?.cancel();
     widget.controller.removeListener(_handleControllerChanged);
     _bossKeyHotkeyRegistrar.unregister();
@@ -2251,6 +2290,30 @@ class _ReaderControlPanelState extends State<_ReaderControlPanel> {
       ],
       if (settings.textColorMode == ReaderTextColorMode.custom) ...[
         const SizedBox(height: 12),
+        TextFormField(
+          key: ValueKey(settings.customTextColorValue),
+          initialValue: _formatHexColor(settings.customTextColorValue),
+          decoration: InputDecoration(
+            labelText: l10n.fontColorHexLabel,
+            helperText: l10n.fontColorHexHint,
+          ),
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.done,
+          validator: (value) =>
+              RegExp(r'^#?[0-9a-fA-F]{6}$').hasMatch(value?.trim() ?? '')
+              ? null
+              : l10n.fontColorHexError,
+          onFieldSubmitted: (value) {
+            final hex = value.trim();
+            if (!RegExp(r'^#?[0-9a-fA-F]{6}$').hasMatch(hex)) return;
+            controller.setCustomTextColorValue(
+              0xFF000000 | int.parse(hex.replaceFirst('#', ''), radix: 16),
+            );
+          },
+        ),
+        const SizedBox(height: 12),
         Text(l10n.fontColorPresetsLabel),
         const SizedBox(height: 8),
         Wrap(
@@ -2370,6 +2433,25 @@ class _ReaderControlPanelState extends State<_ReaderControlPanel> {
           ),
         ),
       ),
+      if (windowController.supportsBossKey) ...[
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: settings.autoHideOnBlurEnabled,
+          onChanged: controller.setAutoHideOnBlurEnabled,
+          title: Text(l10n.autoHideOnBlurTitle),
+          subtitle: Text(l10n.autoHideOnBlurHint),
+        ),
+        if (settings.autoHideOnBlurEnabled)
+          _SliderRow(
+            label: l10n.autoHideOnBlurDelay,
+            value: settings.autoHideOnBlurSeconds.toDouble(),
+            min: 10,
+            max: 600,
+            divisions: 59,
+            displayValue: '${settings.autoHideOnBlurSeconds} s',
+            onChanged: controller.setAutoHideOnBlurSeconds,
+          ),
+      ],
       if (windowController.supportsBossKey)
         FilledButton.icon(
           onPressed: () {
